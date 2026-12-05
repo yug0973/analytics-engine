@@ -101,6 +101,9 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
+      # The development stage keeps devDependencies (pino-pretty, nodemon),
+      # which NODE_ENV=development and the mounted src/ below rely on.
+      target: development
     container_name: analytics_api
     restart: unless-stopped
     depends_on:
